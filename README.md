@@ -36,3 +36,10 @@ Returns the canonical form of `path`.
 - `flavour`: `"posix"` or `"nt"`. If `None`, the flavour is chosen from the current platform. This controls how absolute paths and drive letters are recognized and which separator is used in the result.
 
 Raises `TypeError` if `path` is not a string and `ValueError` if `flavour` is not `"posix"` or `"nt"`.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
